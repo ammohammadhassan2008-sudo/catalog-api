@@ -22,7 +22,6 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-
 @app.get("/", response_class=HTMLResponse, tags=["Health"])
 def home():
     return """
@@ -30,12 +29,12 @@ def home():
     <html>
     <head>
         <meta name="google-site-verification" content="o5keJWvawr83LOFpbASlh1wcTGmwT0NyN0k_joowlSY" />
+        <meta http-equiv="refresh" content="0; url=/docs">
         <title>Catalog API</title>
     </head>
     <body>
-        <h1>Catalog API</h1>
-        <p>A REST API for managing a small product catalog.</p>
-        <p><a href="/docs">Open API Documentation</a></p>
+        <p>Redirecting to API documentation...</p>
+        <a href="/docs">Open API Documentation</a>
     </body>
     </html>
     """
