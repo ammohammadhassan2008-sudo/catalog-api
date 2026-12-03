@@ -1,5 +1,6 @@
 from contextlib import asynccontextmanager
 from fastapi import Depends, FastAPI, HTTPException, Query, Response, status
+from fastapi.responses import HTMLResponse
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -22,7 +23,25 @@ app = FastAPI(
 )
 
 
-@app.get("/", tags=["Health"])
+@app.get("/", response_class=HTMLResponse, tags=["Health"])
+def home():
+    return """
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <meta name="google-site-verification" content="o5keJWvawr83LOFpbASlh1wcTGmwT0NyN0k_joowlSY" />
+        <title>Catalog API</title>
+    </head>
+    <body>
+        <h1>Catalog API</h1>
+        <p>A REST API for managing a small product catalog.</p>
+        <p><a href="/docs">Open API Documentation</a></p>
+    </body>
+    </html>
+    """
+
+
+@app.get("/health", tags=["Health"])
 def health_check():
     return {"status": "ok", "service": "Catalog API"}
 
