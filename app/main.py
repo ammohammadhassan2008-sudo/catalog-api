@@ -48,7 +48,6 @@ app = FastAPI(
     ],
 )
 
-
 @app.get("/", response_class=HTMLResponse, tags=["Health | سلامت"])
 def home():
     return """
@@ -57,13 +56,11 @@ def home():
     <head>
         <meta charset="UTF-8">
         <meta name="google-site-verification" content="o5keJWvawr83LOFpbASlh1wcTGmwT0NyN0k_joowlSY" />
-        <title>Catalog API | رابط مدیریت محصولات</title>
+        <meta http-equiv="refresh" content="0; url=/docs">
+        <title>Catalog API</title>
     </head>
     <body>
-        <h1>Catalog API | رابط مدیریت محصولات</h1>
-        <p>یک API برای مدیریت فهرست محصولات و موجودی فروشگاه.</p>
-        <p>A REST API for managing a product catalog and inventory.</p>
-        <p><a href="/docs">مشاهده مستندات API | Open API Documentation</a></p>
+        <a href="/docs">Open API Documentation</a>
     </body>
     </html>
     """
